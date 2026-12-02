@@ -1,0 +1,8 @@
+{
+  "#name": "홍길동",
+  "input[name=\"phone\"]": "010-0000-0000",
+  "select[name=\"degree\"]": "BA",
+  "input[name=\"school\"]": "예시대학교",
+  "textarea[name=\"award\"]": "교내 경진대회 장려상",
+  "#q1": "첫 줄.\n둘째 줄에는 \"따옴표\"와 한글이 들어간다."
+}

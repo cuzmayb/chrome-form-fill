@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>chrome-form-fill 연습용 지원서</title>
+<style>
+body{font:15px/1.6 system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px}
+th{text-align:left;vertical-align:top;padding:6px 12px 6px 0;white-space:nowrap}
+input:not([type=checkbox]),select,textarea{width:320px;font:inherit}
+small{color:#666}
+#dialog{position:fixed;top:30%;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #333;padding:16px 24px;box-shadow:0 4px 16px #0004}
+</style>
+<h1>연습용 지원서</h1>
+<p>실제 채용 사이트에 쓰기 전에 scan, fill, check를 돌려 보는 폼이다. 서버는 없고 이 브라우저의 localStorage에만 남긴다.</p>
+<form id="f" onsubmit="return false">
+<table>
+<tr><th>이름</th><td><input id="name" name="userName"></td></tr>
+<tr><th>휴대폰</th><td><input name="phone" maxlength="13" placeholder="010-0000-0000"></td></tr>
+<tr><th>최종학력</th><td><select name="degree"><option value="">고르기</option><option value="BA">학사</option><option value="MA">석사</option></select></td></tr>
+<tr><th>고등학교</th><td><input name="school"></td></tr>
+<tr><th>대학교</th><td><input name="school"> <small>name이 위 칸과 같다</small></td></tr>
+<tr><th>수상 내용</th><td><textarea name="award" rows="2"></textarea><br><small>키보드로 친 값만 남는 칸</small></td></tr>
+<tr><th>지원동기</th><td><textarea id="q1" name="q1" maxlength="800" rows="6"></textarea><br><small id="cnt">0/800</small></td></tr>
+<tr><th>개인정보</th><td><label><input type="checkbox" name="agree"> 수집에 동의</label></td></tr>
+</table>
+<p><button type="button" id="save">임시저장</button> <button type="button" id="reset">남긴 값 지우기</button></p>
+</form>
+<div id="dialog" hidden><p id="msg"></p><button type="button" id="okbtn">확인</button></div>
+<script>
+const KEY = "chrome-form-fill-demo";
+const $ = id => document.getElementById(id);
+const fields = () => [...$("f").querySelectorAll("input,select,textarea")];
+const stored = JSON.parse(localStorage.getItem(KEY) || "[]");
+let dirty = false, typed = false;
+
+fields().forEach((e, i) => {
+  if (stored[i] == null) return;
+  if (e.type === "checkbox") e.checked = stored[i]; else e.value = stored[i];
+});
+const count = () => { $("cnt").textContent = $("q1").value.length + "/800"; };
+count();
+
+$("f").addEventListener("input", () => { dirty = true; count(); });
+// 실제 사이트의 함정을 흉내 낸다: 이 칸은 키 입력이 있었을 때만 저장한다.
+$("f").elements.award.addEventListener("keydown", () => { typed = true; });
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+const ask = (text, then) => {
+  $("msg").textContent = text;
+  $("dialog").hidden = false;
+  $("okbtn").onclick = () => { $("dialog").hidden = true; if (then) then(); };
+};
+$("save").onclick = () => ask("저장하시겠습니까?", () => {
+  const vals = fields().map((e, i) =>
+    e.type === "checkbox" ? e.checked : e.name === "award" && !typed ? stored[i] || "" : e.value);
+  localStorage.setItem(KEY, JSON.stringify(vals));
+  dirty = false;
+  ask("저장했습니다");
+});
+$("reset").onclick = () => { localStorage.removeItem(KEY); dirty = false; location.reload(); };
+</script>
+</html>

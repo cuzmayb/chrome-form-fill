@@ -1,0 +1,77 @@
+{
+  "name": {
+    "first": "길동",
+    "last": "홍",
+    "preferred": "Gildong Hong"
+  },
+  "email": "gildong@example.com",
+  "phone": {
+    "country_code": "+82",
+    "number": "010-0000-0000"
+  },
+  "address": {
+    "line1": "예시로 100",
+    "city": "서울특별시",
+    "region": "",
+    "postal_code": "00000",
+    "country": "대한민국"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/example",
+    "github": "",
+    "portfolio": ""
+  },
+  "work_authorization": {
+    "authorized": true,
+    "needs_sponsorship": false
+  },
+  "available_from": "2027-03",
+  "education": [
+    {
+      "school": "예시대학교",
+      "degree": "학사",
+      "field": "신소재공학",
+      "start": "2021-03",
+      "end": "2027-02",
+      "gpa": "3.8",
+      "gpa_scale": "4.5"
+    }
+  ],
+  "experience": [
+    {
+      "company": "예시전자",
+      "title": "공정기술 인턴",
+      "location": "경기도 예시시",
+      "start": "2025-07",
+      "end": "2025-08",
+      "current": false,
+      "description": "'담당 업무' 칸에 붙여 넣을 한두 줄."
+    }
+  ],
+  "skills": [
+    "Python",
+    "COMSOL",
+    "SEM"
+  ],
+  "languages": [
+    {
+      "language": "영어",
+      "level": "OPIc IH"
+    },
+    {
+      "language": "한국어",
+      "level": "모국어"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "예시 기사",
+      "issuer": "한국산업인력공단",
+      "date": "2024-11"
+    }
+  ],
+  "documents": {
+    "resume": "First_Last_Resume.pdf",
+    "cover_letter": "First_Last_Cover_Letter_<Company>.pdf"
+  }
+}

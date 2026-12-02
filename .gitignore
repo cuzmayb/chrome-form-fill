@@ -1,0 +1,7 @@
+profile.json
+values.json
+fill.js
+check.js
+__pycache__/
+.DS_Store
+.ruff_cache/
